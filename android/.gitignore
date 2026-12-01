@@ -1,0 +1,12 @@
+.gradle/
+build/
+app/build/
+local.properties
+.idea/
+*.iml
+.kotlin/
+# Firebase config is per-install; see README.md
+app/google-services.json
+keystore.properties
+*.jks
+*.keystore

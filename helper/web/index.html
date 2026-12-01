@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RC Sessions</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <header class="side-head">
+      <div class="host" id="host">RC Sessions</div>
+      <div class="side-actions">
+        <button class="icon-btn" id="btn-notes" title="Notifications" hidden><span class="bell">🔔</span><span class="badge" id="notes-badge" hidden></span></button>
+        <button class="icon-btn" id="btn-usage" title="Plan usage">◔</button>
+        <button class="icon-btn" id="btn-options" title="View options">☰</button>
+        <button class="icon-btn primary" id="btn-new" title="New session">＋</button>
+      </div>
+    </header>
+    <div id="load"></div>
+    <div class="search"><input id="search" type="search" placeholder="Search sessions" autocomplete="off"></div>
+    <div id="unread-toggle"></div>
+    <nav id="list" aria-label="Sessions"></nav>
+  </aside>
+  <main id="main">
+    <div id="empty" class="empty">
+      <div class="empty-icon">💬</div>
+      <p>Pick a session, or start a new one.</p>
+    </div>
+    <section id="chat" hidden>
+      <header class="chat-head">
+        <button class="icon-btn back" id="btn-back" title="Back">‹</button>
+        <div class="chat-title">
+          <div id="chat-title"></div>
+          <div class="chat-sub" id="chat-sub"></div>
+        </div>
+        <div class="chat-actions">
+          <select id="sel-model" title="Model (this session only)" hidden></select>
+          <select id="sel-effort" title="Effort (this session only)" hidden></select>
+          <button class="icon-btn" id="btn-chat-menu" title="Session options">⋯</button>
+        </div>
+      </header>
+      <div id="transcript" tabindex="-1"></div>
+      <div id="prompt"></div>
+      <div id="keybar" hidden></div>
+      <div id="attachments"></div>
+      <form id="composer" autocomplete="off">
+        <label class="icon-btn attach" title="Attach images"><input type="file" id="file" accept="image/*" multiple hidden>🖼</label>
+        <textarea id="input" rows="1" placeholder="Message (Enter to send, Shift+Enter for a new line)"></textarea>
+        <button type="button" class="icon-btn stop" id="btn-stop" title="Stop (Esc)" hidden>■</button>
+        <button type="submit" class="icon-btn send" id="btn-send" title="Send">↑</button>
+      </form>
+      <div id="readonly" hidden></div>
+    </section>
+  </main>
+</div>
+<div id="menu" class="popup" hidden></div>
+<div id="modal-backdrop" hidden><div id="modal" role="dialog" aria-modal="true"></div></div>
+<div id="toast" hidden></div>
+<div id="viewer" hidden></div>
+</body>
+</html>
