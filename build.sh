@@ -43,8 +43,9 @@ build_apk() {
   # Prebuilt APKs never carry a Firebase config.
   local gs=app/google-services.json moved=""
   if [[ -f $gs ]]; then mv $gs $gs.hold; moved=1; fi
-  trap '[[ -n "$moved" ]] && mv "'"$ROOT"'/android/app/google-services.json.hold" "'"$ROOT"'/android/app/google-services.json"' RETURN
-  ./gradlew -q clean assembleRelease
+  local ok=0; ./gradlew -q clean assembleRelease || ok=$?
+  [[ -n "$moved" ]] && mv $gs.hold $gs
+  [[ $ok == 0 ]] || exit $ok
   cp app/build/outputs/apk/release/app-release.apk "$DIST/RCSessions-$VERSION.apk"
   echo "    $DIST/RCSessions-$VERSION.apk"
 }
